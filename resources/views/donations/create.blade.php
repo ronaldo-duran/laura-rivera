@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Donar')
-@section('description', 'Apoye con un aporte voluntario el trabajo de Laura Rivera por Villa del Rosario. Pago seguro con Wompi.')
+@section('description', 'Apoye con un aporte voluntario el trabajo de la empresaria Laura Rivera por Villa del Rosario. Pago en línea seguro con Wompi, rápido y confiable.')
 
 @section('content')
     <section class="section container grid-2 align-start">

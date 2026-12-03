@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Noticias')
-@section('description', 'Últimas noticias, recorridos y eventos de Laura Rivera en Villa del Rosario, Norte de Santander.')
+@section('description', 'Últimas noticias, recorridos y eventos de la empresaria Laura Rivera en Villa del Rosario, Norte de Santander. Su actualidad y agenda, al día.')
 
 @section('content')
     <section class="page-hero container">

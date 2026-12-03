@@ -3,7 +3,7 @@
 @php $p = config('laura.persona'); @endphp
 
 @section('title', 'Política de privacidad y cookies')
-@section('description', 'Cómo tratamos los datos personales de voluntarios, aportantes y visitantes del sitio de Laura Rivera.')
+@section('description', 'Cómo tratamos y protegemos los datos personales de voluntarios, aportantes y visitantes del sitio de la empresaria Laura Rivera en Villa del Rosario.')
 
 @section('content')
     <section class="page-hero container">
