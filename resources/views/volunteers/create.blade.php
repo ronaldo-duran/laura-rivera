@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Voluntarios')
-@section('description', 'Inscríbase como voluntario y trabaje con Laura Rivera por Villa del Rosario desde su barrio o vereda.')
+@section('description', 'Inscríbase como voluntario y trabaje con la empresaria Laura Rivera por Villa del Rosario, Norte de Santander, desde su propio barrio o vereda.')
 
 @section('content')
     <section class="page-hero container">

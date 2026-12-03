@@ -3,7 +3,7 @@
 @php $p = config('laura.persona'); @endphp
 
 @section('title', 'Términos y condiciones')
-@section('description', 'Términos y condiciones de uso del sitio web de Laura Rivera, registro de voluntarios y aportes.')
+@section('description', 'Términos y condiciones de uso del sitio de la empresaria Laura Rivera: registro de voluntarios, aportes y navegación. Conozca sus derechos y deberes.')
 
 @section('content')
     <section class="page-hero container">

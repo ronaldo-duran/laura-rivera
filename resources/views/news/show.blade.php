@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', $item->title)
-@section('description', $item->summary ?: \Illuminate\Support\Str::limit(strip_tags($item->body), 155))
+@section('description', \Illuminate\Support\Str::limit(trim(strip_tags($item->summary ?: $item->body)), 157))
 @section('og_type', 'article')
 @if ($item->image_path)
     @section('og_image', asset('storage/'.$item->image_path))
