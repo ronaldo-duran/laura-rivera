@@ -47,51 +47,78 @@
     <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/site.css') }}?v={{ filemtime(public_path('css/site.css')) }}">
 
-    {{-- Datos estructurados: persona + sitio web --}}
+    {{-- Datos estructurados: persona + empresa + sitio web --}}
+    @php
+        $empresa = config('laura.empresa');
+        $perfilesPersona = config('laura.perfiles', []);
+        $perfilesEmpresa = $empresa['perfiles'] ?? [];
+
+        $persona = [
+            '@type' => 'Person',
+            '@id' => url('/').'#laura-rivera',
+            'name' => $p['nombre_completo'],
+            'alternateName' => $p['nombre'],
+            'jobTitle' => 'Empresaria y Gerente de Proyectos',
+            'description' => $p['descripcion_seo'],
+            'image' => asset('assets/laura-rivera.png'),
+            'url' => url('/'),
+            'gender' => 'Female',
+            'nationality' => ['@type' => 'Country', 'name' => 'Colombia'],
+            'homeLocation' => [
+                '@type' => 'Place',
+                'name' => $p['municipio'].', '.$p['departamento'].', Colombia',
+            ],
+            'alumniOf' => [
+                ['@type' => 'CollegeOrUniversity', 'name' => 'Universidad de Pamplona'],
+                ['@type' => 'CollegeOrUniversity', 'name' => 'Universidad Libre'],
+                ['@type' => 'CollegeOrUniversity', 'name' => 'Pontificia Universidad Javeriana'],
+            ],
+            'hasOccupation' => [
+                ['@type' => 'Occupation', 'name' => 'Abogada'],
+                ['@type' => 'Occupation', 'name' => 'Gerente de Proyectos'],
+            ],
+            'knowsAbout' => ['Vivienda de interés social', 'Gerencia de proyectos', 'Subsidios de vivienda', 'Derecho', 'Gestión inmobiliaria'],
+            'worksFor' => [
+                ['@id' => url('/').'#empresa'],
+                ['@type' => 'Organization', 'name' => 'Establecimiento Educativo Campestre Semillitas del Futuro'],
+            ],
+        ];
+        if (! empty($perfilesPersona)) {
+            $persona['sameAs'] = array_values($perfilesPersona);
+        }
+
+        $organizacion = [
+            '@type' => 'Organization',
+            '@id' => url('/').'#empresa',
+            'name' => $empresa['nombre'],
+            'founder' => ['@id' => url('/').'#laura-rivera'],
+            'areaServed' => $p['municipio'].', '.$p['departamento'].', Colombia',
+        ];
+        if (! empty($empresa['url'])) {
+            $organizacion['url'] = $empresa['url'];
+        }
+        if (! empty($perfilesEmpresa)) {
+            $organizacion['sameAs'] = array_values($perfilesEmpresa);
+        }
+
+        $jsonLd = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                $persona,
+                $organizacion,
+                [
+                    '@type' => 'WebSite',
+                    '@id' => url('/').'#website',
+                    'url' => url('/'),
+                    'name' => $p['nombre'],
+                    'inLanguage' => 'es-CO',
+                    'about' => ['@id' => url('/').'#laura-rivera'],
+                ],
+            ],
+        ];
+    @endphp
     <script type="application/ld+json">
-    {!! json_encode([
-        '@context' => 'https://schema.org',
-        '@graph' => [
-            [
-                '@type' => 'Person',
-                '@id' => url('/').'#laura-rivera',
-                'name' => $p['nombre_completo'],
-                'alternateName' => $p['nombre'],
-                'jobTitle' => 'Empresaria y Gerente de Proyectos',
-                'description' => $p['descripcion_seo'],
-                'image' => asset('assets/laura-rivera.png'),
-                'url' => url('/'),
-                'gender' => 'Female',
-                'nationality' => ['@type' => 'Country', 'name' => 'Colombia'],
-                'homeLocation' => [
-                    '@type' => 'Place',
-                    'name' => $p['municipio'].', '.$p['departamento'].', Colombia',
-                ],
-                'alumniOf' => [
-                    ['@type' => 'CollegeOrUniversity', 'name' => 'Universidad de Pamplona'],
-                    ['@type' => 'CollegeOrUniversity', 'name' => 'Universidad Libre'],
-                    ['@type' => 'CollegeOrUniversity', 'name' => 'Pontificia Universidad Javeriana'],
-                ],
-                'hasOccupation' => [
-                    ['@type' => 'Occupation', 'name' => 'Abogada'],
-                    ['@type' => 'Occupation', 'name' => 'Gerente de Proyectos'],
-                ],
-                'knowsAbout' => ['Vivienda de interés social', 'Gerencia de proyectos', 'Subsidios de vivienda', 'Derecho', 'Gestión inmobiliaria'],
-                'worksFor' => [
-                    ['@type' => 'Organization', 'name' => 'Constructora Inmobiliaria Laura Rivera S.A.S.'],
-                    ['@type' => 'Organization', 'name' => 'Establecimiento Educativo Campestre Semillitas del Futuro'],
-                ],
-            ],
-            [
-                '@type' => 'WebSite',
-                '@id' => url('/').'#website',
-                'url' => url('/'),
-                'name' => $p['nombre'],
-                'inLanguage' => 'es-CO',
-                'about' => ['@id' => url('/').'#laura-rivera'],
-            ],
-        ],
-    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+    {!! json_encode($jsonLd, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
     </script>
     @stack('jsonld')
     @stack('head')

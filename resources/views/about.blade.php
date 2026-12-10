@@ -49,6 +49,33 @@
         </dl>
     </section>
 
+    @php($faqs = config('laura.preguntas_frecuentes', []))
+    @if (! empty($faqs))
+        <section class="section container prose" aria-labelledby="faq-titulo">
+            <h2 id="faq-titulo" class="h2-sm">Preguntas frecuentes</h2>
+            <dl class="faq">
+                @foreach ($faqs as $f)
+                    <dt>{{ $f['pregunta'] }}</dt>
+                    <dd>{{ $f['respuesta'] }}</dd>
+                @endforeach
+            </dl>
+        </section>
+
+        @push('jsonld')
+        <script type="application/ld+json">
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@type' => 'FAQPage',
+            'mainEntity' => array_map(fn ($f) => [
+                '@type' => 'Question',
+                'name' => $f['pregunta'],
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['respuesta']],
+            ], $faqs),
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+        </script>
+        @endpush
+    @endif
+
     @include('partials.cv')
     <div class="spacer"></div>
 @endsection
