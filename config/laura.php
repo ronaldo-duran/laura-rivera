@@ -47,6 +47,63 @@ return [
         'descripcion_seo' => 'Laura Milagros Rivera Rodríguez, empresaria y abogada de Villa del Rosario, Norte de Santander. Gerente de proyectos con más de 3.500 subsidios de vivienda gestionados y trabajo social en la cuna de la patria.',
     ],
 
+    // Perfiles OFICIALES de Laura, para los datos estructurados (sameAs del
+    // schema.org Person). Ayuda a Google y a los asistentes de IA a entender que
+    // el sitio, las redes y las menciones son la misma persona (consolida la
+    // "entidad"). Rellenar SOLO con URLs verificadas; las vacías se omiten.
+    // Ejemplos: perfil de LinkedIn, Facebook o Instagram personales de Laura.
+    'perfiles' => array_values(array_filter([
+        // 'https://www.linkedin.com/in/laura-rivera-...',
+        // 'https://www.facebook.com/...',
+        // 'https://www.instagram.com/...',
+    ])),
+
+    // Empresa principal de Laura, para declarar la entidad Organization en los
+    // datos estructurados y enlazarla a su ficha de persona (founder).
+    'empresa' => [
+        'nombre' => 'Constructora Inmobiliaria Laura Rivera S.A.S.',
+        'url' => 'https://laurarivera.co',
+        // Perfiles oficiales de la empresa (Facebook, Instagram, etc.).
+        'perfiles' => array_values(array_filter([
+            // 'https://www.facebook.com/...',
+            // 'https://www.instagram.com/laurariverainmobiliaria',
+        ])),
+    ],
+
+    // Preguntas frecuentes (datos factuales). Se muestran en "Quién es Laura" y
+    // se publican como datos estructurados FAQPage, un formato que Google y los
+    // asistentes de IA citan con frecuencia. Lenguaje neutral: empresaria.
+    'preguntas_frecuentes' => [
+        [
+            'pregunta' => '¿Quién es Laura Rivera?',
+            'respuesta' => 'Laura Milagros Rivera Rodríguez es una empresaria, abogada y gerente de proyectos de Villa del Rosario, Norte de Santander (Colombia), reconocida por su trabajo en vivienda de interés social y gestión social en el municipio.',
+        ],
+        [
+            'pregunta' => '¿A qué se dedica Laura Rivera?',
+            'respuesta' => 'Dirige y gerencia proyectos de vivienda y construcción. Es representante legal y gerente de proyectos en consorcios de vivienda rural y subgerente de la Constructora Inmobiliaria Laura Rivera S.A.S., además de gerenciar el Establecimiento Educativo Campestre Semillitas del Futuro.',
+        ],
+        [
+            'pregunta' => '¿De dónde es Laura Rivera?',
+            'respuesta' => 'Es de Villa del Rosario, Norte de Santander, Colombia, la cuna de la patria donde nació Santander y se firmó la Constitución de 1821.',
+        ],
+        [
+            'pregunta' => '¿Qué ha logrado Laura Rivera?',
+            'respuesta' => 'Ha gestionado más de 3.500 subsidios de vivienda en el programa "Semillero de Propietarios", 143 mejoramientos de vivienda rural en Villa del Rosario y 256 módulos rurales en Maicao y Valledupar, y dirigió el diseño y la construcción de las plazoletas Altara y 18-21.',
+        ],
+        [
+            'pregunta' => '¿Qué formación tiene Laura Rivera?',
+            'respuesta' => 'Es abogada de la Universidad de Pamplona (2018) y especialista en Gerencia de Proyectos de la Universidad Libre (2021), donde culmina su MBA. Tiene además diplomados en gestión inmobiliaria y resolución de conflictos.',
+        ],
+        [
+            'pregunta' => '¿Qué cargo público ha ocupado Laura Rivera?',
+            'respuesta' => 'Fue Secretaria de Vivienda y Ambiente de Villa del Rosario entre abril y diciembre de 2019, donde lideró programas de vivienda y medio ambiente para el municipio.',
+        ],
+        [
+            'pregunta' => '¿Cuál es la visión de Laura Rivera para Villa del Rosario?',
+            'respuesta' => 'Propone un trabajo por el municipio en siete ejes: vivienda, seguridad, empleo, movilidad, salud, educación y patrimonio, con cuentas claras y presencia en cada barrio y vereda.',
+        ],
+    ],
+
     'hero' => [
         'antetitulo' => 'Villa del Rosario · Norte de Santander',
         'titulo' => 'Villa del Rosario, cuna de la patria, merece un trabajo <em>a su altura</em>.',
