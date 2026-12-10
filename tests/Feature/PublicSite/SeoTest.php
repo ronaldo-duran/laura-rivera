@@ -71,4 +71,62 @@ class SeoTest extends TestCase
 
         $this->assertSame(count($titles), count(array_unique($titles)));
     }
+
+    /**
+     * Longitud de la meta descripción en cada página pública.
+     * Bing y Google marcan como error las descripciones demasiado largas o
+     * cortas; la franja recomendada es ~120–160 caracteres. Estas descripciones
+     * son fijas (config o @section), así que exigimos la franja completa.
+     */
+    public function test_static_meta_descriptions_are_within_recommended_length(): void
+    {
+        config(['laura.donaciones.activas' => true]);
+
+        $uris = [
+            '/',
+            '/quien-es-laura',
+            '/vision-del-municipio',
+            '/noticias',
+            '/voluntarios',
+            '/donar',
+            '/terminos-y-condiciones',
+            '/politica-de-privacidad',
+        ];
+
+        foreach ($uris as $uri) {
+            $length = $this->metaDescriptionLength($uri);
+
+            $this->assertGreaterThanOrEqual(120, $length, "Descripción demasiado corta en {$uri} ({$length} caracteres)");
+            $this->assertLessThanOrEqual(160, $length, "Descripción demasiado larga en {$uri} ({$length} caracteres)");
+        }
+    }
+
+    /**
+     * La descripción de un artículo sale del contenido que escribe el equipo,
+     * así que aunque sea muy largo nunca debe superar el máximo de Bing (160).
+     */
+    public function test_news_article_description_is_capped_for_long_content(): void
+    {
+        $news = News::factory()->create([
+            'summary' => null,
+            'body' => str_repeat('Recorrido por los barrios y veredas de Villa del Rosario. ', 20),
+        ]);
+
+        $length = $this->metaDescriptionLength(route('news.show', $news));
+
+        $this->assertGreaterThanOrEqual(25, $length, "Descripción demasiado corta en la noticia ({$length} caracteres)");
+        $this->assertLessThanOrEqual(160, $length, "Descripción demasiado larga en la noticia ({$length} caracteres)");
+    }
+
+    private function metaDescriptionLength(string $uri): int
+    {
+        $html = $this->get($uri)->assertOk()->getContent();
+        preg_match('/<meta name="description" content="(.*?)">/s', $html, $d);
+        $this->assertNotEmpty($d[1] ?? null, "Sin description en {$uri}");
+
+        // Lo que ve el buscador: entidades HTML decodificadas a su carácter real.
+        $text = html_entity_decode($d[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        return mb_strlen($text);
+    }
 }

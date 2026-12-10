@@ -44,7 +44,9 @@ return [
         'movimiento' => 'Movimiento Defensores de la Patria',
         'email' => 'contacto@laurarivera.co',
         'telefono' => '',
-        'descripcion_seo' => 'Laura Milagros Rivera Rodríguez, empresaria y abogada de Villa del Rosario, Norte de Santander. Gerente de proyectos con más de 3.500 subsidios de vivienda gestionados y trabajo social en la cuna de la patria.',
+        // Meta descripción por defecto (home y páginas sin su propia descripción).
+        // Debe medir entre 120 y 160 caracteres para buscadores como Bing/Google.
+        'descripcion_seo' => 'Laura Rivera, empresaria y abogada de Villa del Rosario, Norte de Santander. Gerente de proyectos con más de 3.500 subsidios de vivienda gestionados.',
     ],
 
     'hero' => [

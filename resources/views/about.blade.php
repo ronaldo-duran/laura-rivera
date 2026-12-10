@@ -6,7 +6,7 @@
 @endphp
 
 @section('title', 'Quién es Laura')
-@section('description', 'Biografía de '.$p['nombre_completo'].': abogada, especialista en Gerencia de Proyectos y empresaria de '.$p['municipio'].', Norte de Santander. Trayectoria, experiencia y formación.')
+@section('description', 'Biografía de '.$p['nombre'].': abogada, especialista en Gerencia de Proyectos y empresaria de '.$p['municipio'].'. Trayectoria, experiencia y formación.')
 @section('og_type', 'profile')
 
 @section('content')
